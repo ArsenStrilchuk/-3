@@ -1,1 +1,372 @@
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Команди консолі (Minecraft)</title>
+</head>
+<body>
 
+  <main>
+    <article>
+      <header>
+        <h1>Команди консолі (Minecraft)</h1>
+        <p>
+          <strong>Команди консолі</strong> (також відомі як <em>слеш-команди</em> або <em>чити</em>) — це текстові інструкції в грі <em>Minecraft</em>, які дозволяють гравцям та адміністраторам серверів змінювати параметри світу, керувати сутностями, видавати предмети, телепортуватися та автоматизувати ігрові процеси. Усі команди починаються зі скісної риски (<code>/</code>).
+        </p>
+      </header>
+
+      <section>
+        <table>
+          <thead>
+            <tr>
+              <th>Параметр</th>
+              <th>Опис</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Синтаксис</strong></td>
+              <td><code>/&lt;команда&gt; [аргументи]</code></td>
+            </tr>
+            <tr>
+              <td><strong>Доступ</strong></td>
+              <td>Чат гри (з увімкненими читами) або консоль сервера</td>
+            </tr>
+            <tr>
+              <td><strong>Версії</strong></td>
+              <td>Java Edition, Bedrock Edition (деякі команди відрізняються)</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <nav aria-label="Зміст">
+        <h2>Зміст</h2>
+        <ol>
+          <li><a href="#selectors">Селектори цілей</a></li>
+          <li><a href="#player-entities">1. Управління гравцем та сутностями</a></li>
+          <li><a href="#world-weather">2. Управління світом, часом та погодою</a></li>
+          <li><a href="#blocks-building">3. Робота з блоками та будівництвом</a></li>
+          <li><a href="#chat-sound">4. Чат, звук та візуальні ефекти</a></li>
+          <li><a href="#server-admin">5. Адміністрування сервера</a></li>
+          <li><a href="#technical">6. Технічні та просунуті команди (для карт та датапаків)</a></li>
+          <li><a href="#see-also">Див. також</a></li>
+        </ol>
+      </nav>
+
+      <section id="selectors">
+        <h2>Селектори цілей</h2>
+        <p>Перед тим як використовувати більшість команд, варто знати базові селектори, які підставляються замість імені гравця:</p>
+        <ul>
+          <li><code>@p</code> — найближчий гравець.</li>
+          <li><code>@a</code> — усі гравці.</li>
+          <li><code>@r</code> — випадковий гравець.</li>
+          <li><code>@e</code> — усі сутності (гравці, моби, предмети, вагонетки тощо).</li>
+          <li><code>@s</code> — сутність, яка виконує команду (сам гравець або командний блок).</li>
+        </ul>
+      </section>
+
+      <section id="player-entities">
+        <h2>1. Управління гравцем та сутностями</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Команда</th>
+              <th>Що робить</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>/gamemode &lt;режим&gt; [гравець]</code></td>
+              <td>Змінює режим гри (<code>survival</code>, <code>creative</code>, <code>adventure</code>, <code>spectator</code>).</td>
+            </tr>
+            <tr>
+              <td><code>/tp</code> (або <code>/teleport</code>)</td>
+              <td>Телепортує гравця або сутність до вказаних координат чи іншої сутності.</td>
+            </tr>
+            <tr>
+              <td><code>/give &lt;гравець&gt; &lt;предмет&gt; [кількість]</code></td>
+              <td>Видає вказану кількість предметів або блоків у інвентар гравця.</td>
+            </tr>
+            <tr>
+              <td><code>/clear [гравець] [предмет]</code></td>
+              <td>Очищає інвентар гравця (повністю або від конкретного предмета).</td>
+            </tr>
+            <tr>
+              <td><code>/effect give/clear</code></td>
+              <td>Накладає або знімає ефекти зілля (швидкість, регенерація, невидимість тощо).</td>
+            </tr>
+            <tr>
+              <td><code>/enchant &lt;гравець&gt; &lt;чари&gt; [рівень]</code></td>
+              <td>Накладає зачарування на предмет, який гравець тримає в руці.</td>
+            </tr>
+            <tr>
+              <td><code>/xp</code> (або <code>/experience</code>)</td>
+              <td>Додає, забирає або перевіряє кількість досвіду чи рівнів гравця.</td>
+            </tr>
+            <tr>
+              <td><code>/kill [ціль]</code></td>
+              <td>Миттєво вбиває вказаного гравця або сутності (наприклад, <code>/kill @e[type=zombie]</code>).</td>
+            </tr>
+            <tr>
+              <td><code>/summon &lt;сутність&gt; [координати]</code></td>
+              <td>Спавнить (створює) вказаного моба, предмет або об'єкт у світі.</td>
+            </tr>
+            <tr>
+              <td><code>/spawnpoint [гравець] [координати]</code></td>
+              <td>Встановлює індивідуальну точку відродження для гравця.</td>
+            </tr>
+            <tr>
+              <td><code>/damage &lt;ціль&gt; &lt;кількість&gt;</code></td>
+              <td>Завдає вказаної кількості шкоди сутності (Java Edition).</td>
+            </tr>
+            <tr>
+              <td><code>/ride</code></td>
+              <td>Змушує одну сутність осідлати іншу (наприклад, посадити зомбі на курку).</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="world-weather">
+        <h2>2. Управління світом, часом та погодою</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Команда</th>
+              <th>Що робить</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>/time set/add &lt;значення&gt;</code></td>
+              <td>Змінює час доби (<code>day</code>, <code>night</code>, <code>noon</code>, <code>midnight</code> або числове значення в тіках).</td>
+            </tr>
+            <tr>
+              <td><code>/weather &lt;тип&gt; [тривалість]</code></td>
+              <td>Встановлює погоду: ясно (<code>clear</code>), дощ (<code>rain</code>) або гроза (<code>thunder</code>).</td>
+            </tr>
+            <tr>
+              <td><code>/difficulty &lt;рівень&gt;</code></td>
+              <td>Змінює складність гри (<code>peaceful</code>, <code>easy</code>, <code>normal</code>, <code>hard</code>).</td>
+            </tr>
+            <tr>
+              <td><code>/gamerule &lt;правило&gt; &lt;значення&gt;</code></td>
+              <td>Змінює глобальні правила світу (наприклад, збереження інвентарю <code>keepInventory</code>, вимкнення циклу дня <code>doDaylightCycle</code>).</td>
+            </tr>
+            <tr>
+              <td><code>/seed</code></td>
+              <td>Показує зерно генерації (сід) поточного світу.</td>
+            </tr>
+            <tr>
+              <td><code>/setworldspawn [координати]</code></td>
+              <td>Встановлює глобальну точку спавну для всіх нових гравців.</td>
+            </tr>
+            <tr>
+              <td><code>/worldborder</code></td>
+              <td>Налаштовує розмір, центр та шкоду від межі світу.</td>
+            </tr>
+            <tr>
+              <td><code>/locate &lt;structure/biome/poi&gt;</code></td>
+              <td>Показує координати найближчої структури (село, фортеця), біома або точки інтересу.</td>
+            </tr>
+            <tr>
+              <td><code>/tick</code></td>
+              <td>Керує швидкістю перебігу часу в грі (уповільнення, прискорення або заморозка тіків у Java Edition).</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="blocks-building">
+        <h2>3. Робота з блоками та будівництвом</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Команда</th>
+              <th>Що робить</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>/setblock &lt;x&gt; &lt;y&gt; &lt;z&gt; &lt;блок&gt;</code></td>
+              <td>Замінює один конкретний блок за координатами на інший.</td>
+            </tr>
+            <tr>
+              <td><code>/fill &lt;x1&gt; &lt;y1&gt; &lt;z1&gt; &lt;x2&gt; &lt;y2&gt; &lt;z2&gt; &lt;блок&gt;</code></td>
+              <td>Заповнює суцільний прямокутний об'єм вказаними блоками (можна також очищати територію за допомогою <code>air</code>).</td>
+            </tr>
+            <tr>
+              <td><code>/clone &lt;x1&gt; &lt;y1&gt; &lt;z1&gt; &lt;x2&gt; &lt;y2&gt; &lt;z2&gt; &lt;x&gt; &lt;y&gt; &lt;z&gt;</code></td>
+              <td>Копіює ділянку блоків з одного місця та вставляє її в інше.</td>
+            </tr>
+            <tr>
+              <td><code>/place</code></td>
+              <td>Розміщує готову структуру, дерево або елемент ландшафту за координатами (Java Edition).</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="chat-sound">
+        <h2>4. Чат, звук та візуальні ефекти</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Команда</th>
+              <th>Що робить</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>/say &lt;повідомлення&gt;</code></td>
+              <td>Надсилає повідомлення в чат від імені сервера або командного блоку.</td>
+            </tr>
+            <tr>
+              <td><code>/tell</code> (також <code>/msg</code>, <code>/w</code>)</td>
+              <td>Надсилає приватне повідомлення конкретному гравцю.</td>
+            </tr>
+            <tr>
+              <td><code>/title &lt;гравець&gt; &lt;позиція&gt; &lt;текст&gt;</code></td>
+              <td>Виводить великий текст по центру екрана (<code>title</code>, <code>subtitle</code>) або над панеллю швидкого доступу (<code>actionbar</code>).</td>
+            </tr>
+            <tr>
+              <td><code>/tellraw &lt;гравець&gt; &lt;JSON&gt;</code></td>
+              <td>Виводить у чат форматований текст (кольоровий, клікабельний).</td>
+            </tr>
+            <tr>
+              <td><code>/playsound &lt;звук&gt; &lt;джерело&gt; &lt;гравець&gt;</code></td>
+              <td>Програє будь-який внутрішньоігровий звук або музику для гравця.</td>
+            </tr>
+            <tr>
+              <td><code>/stopsound &lt;гравець&gt;</code></td>
+              <td>Зупиняє відтворення звуків.</td>
+            </tr>
+            <tr>
+              <td><code>/particle &lt;частинка&gt; [координати]</code></td>
+              <td>Створює візуальні ефекти частинок (дим, серця, вибухи, портал).</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="server-admin">
+        <h2>5. Адміністрування сервера</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Команда</th>
+              <th>Що робить</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>/op &lt;гравець&gt;</code></td>
+              <td>Надає гравцю права оператора (адміністратора).</td>
+            </tr>
+            <tr>
+              <td><code>/deop &lt;гравець&gt;</code></td>
+              <td>Забирає права оператора у гравця.</td>
+            </tr>
+            <tr>
+              <td><code>/kick &lt;гравець&gt; [причина]</code></td>
+              <td>Виганяє гравця з сервера (він може зайти знову).</td>
+            </tr>
+            <tr>
+              <td><code>/ban &lt;гравець&gt; [причина]</code></td>
+              <td>Блокує гравця за нікнеймом (забороняє вхід на сервер).</td>
+            </tr>
+            <tr>
+              <td><code>/ban-ip &lt;IP/гравець&gt;</code></td>
+              <td>Блокує гравця за IP-адресою.</td>
+            </tr>
+            <tr>
+              <td><code>/pardon &lt;гравець&gt;</code></td>
+              <td>Знімає блокування (розбанює) гравця.</td>
+            </tr>
+            <tr>
+              <td><code>/whitelist &lt;add/remove/on/off&gt;</code></td>
+              <td>Керує «білим списком» гравців, яким дозволено заходити на сервер.</td>
+            </tr>
+            <tr>
+              <td><code>/list</code></td>
+              <td>Показує список усіх гравців, які зараз перебувають на сервері.</td>
+            </tr>
+            <tr>
+              <td><code>/save-all</code></td>
+              <td>Примусово зберігає всі дані світу на диск.</td>
+            </tr>
+            <tr>
+              <td><code>/stop</code></td>
+              <td>Безпечно зупиняє та вимикає сервер.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="technical">
+        <h2>6. Технічні та просунуті команди (для карт та датапаків)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Команда</th>
+              <th>Що робить</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>/execute</code></td>
+              <td>Найпотужніша команда: дозволяє виконувати інші команди від імені іншої сутності, за певних умов (<code>if</code>/<code>unless</code>) або в інших координатах.</td>
+            </tr>
+            <tr>
+              <td><code>/scoreboard</code></td>
+              <td>Створює систему підрахунку очок, таймерів, лічильників убивств та команд гравців.</td>
+            </tr>
+            <tr>
+              <td><code>/tag &lt;ціль&gt; add/remove &lt;тег&gt;</code></td>
+              <td>Присвоює або видаляє невидимі текстові мітки (теги) для сутностей, щоб потім звертатися до них через селектори.</td>
+            </tr>
+            <tr>
+              <td><code>/data</code></td>
+              <td>Дозволяє читати та змінювати NBT-дані блоків, сутностей або сховищ (Java Edition).</td>
+            </tr>
+            <tr>
+              <td><code>/function &lt;назва&gt;</code></td>
+              <td>Запускає файл функцій (набір команд) із встановленого датапаку.</td>
+            </tr>
+            <tr>
+              <td><code>/team</code></td>
+              <td>Створює команди (клани) з власними кольорами ніків, правилами дружнього вогню тощо.</td>
+            </tr>
+            <tr>
+              <td><code>/schedule</code></td>
+              <td>Планує виконання функції через певний час.</td>
+            </tr>
+            <tr>
+              <td><code>/advancement</code></td>
+              <td>Видає або забирає досягнення (ачівки) у гравця.</td>
+            </tr>
+            <tr>
+              <td><code>/recipe</code></td>
+              <td>Відкриває або блокує рецепти крафту в книзі рецептів гравця.</td>
+            </tr>
+            <tr>
+              <td><code>/attribute</code></td>
+              <td>Змінює базові характеристики сутностей (максимальне здоров'я, швидкість руху, сила атаки).</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="see-also">
+        <h2>Див. також</h2>
+        <ul>
+          <li><strong>Командний блок</strong> — спеціальний блок для автоматичного виконання консольних команд за сигналом червоного каменю.</li>
+          <li><strong>Датапаки (Data Packs)</strong> — пакети даних, що дозволяють розширювати гру за допомогою функцій та просунутих команд без встановлення модів.</li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+</body>
+</html>
