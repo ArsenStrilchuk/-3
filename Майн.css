@@ -1,1 +1,142 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  background-color: #f4f4f4;
+  color: #222222;
+  padding: 20px;
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  border: 1px solid #358d4f;
+  padding: 25px;
+}
+
+h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 32px;
+  font-weight: normal;
+  color: #358d4f;
+  border-bottom: 1px solid #358d4f;
+  padding-bottom: 6px;
+  margin-bottom: 15px;
+}
+
+h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  font-weight: normal;
+  color: #358d4f;
+  border-bottom: 1px solid #358d4f;
+  padding-bottom: 4px;
+  margin-top: 25px;
+  margin-bottom: 12px;
+}
+
+p {
+  margin-bottom: 12px;
+}
+
+code {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 14px;
+  background-color: #eeeeee;
+  border: 1px solid #358d4f;
+  padding: 2px 5px;
+  border-radius: 3px;
+}
+
+nav {
+  background-color: #f9f9f9;
+  border: 1px solid #358d4f;
+  padding: 15px 20px;
+  margin: 15px 0 20px 0;
+  width: 320px;
+}
+
+nav h2 {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  font-weight: bold;
+  border-bottom: none;
+  margin: 0 0 8px 0;
+  padding: 0;
+}
+
+nav ol {
+  padding-left: 20px;
+}
+
+nav li {
+  margin-bottom: 4px;
+}
+
+a {
+  color: #358d4f;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+ul {
+  padding-left: 25px;
+  margin-bottom: 15px;
+}
+
+li {
+  margin-bottom: 5px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  margin-bottom: 20px;
+}
+
+th, td {
+  border: 1px solid #358d4f;
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background-color: #358d4f;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 10px;
+  }
+
+  main {
+    padding: 15px;
+  }
+
+  nav {
+    width: 100%;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+  }
+}
