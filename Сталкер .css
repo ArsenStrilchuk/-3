@@ -7,13 +7,12 @@
 body {
   font-family: Arial, Helvetica, sans-serif;
   line-height: 1.6;
-  background-color: #f4f5f4;
+  background-color: #358d4f;
   color: #1f2421;
 }
 
-/* Шапка та навігація */
 header {
-  background-color: #263228;
+  background-color: #216134;
   color: #ffffff;
   padding: 20px;
   text-align: center;
@@ -36,4 +35,94 @@ nav a {
   color: #d8e2dc;
   text-decoration: none;
   font-weight: bold;
+}
+
+.page-layout {
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+article {
+  flex: 1;
+  background-color: #ffffff;
+  padding: 24px;
+  border-radius: 6px;
+  border: 1px solid #d5dbd6;
+}
+
+section {
+  margin-bottom: 24px;
+}
+
+section:last-child {
+  margin-bottom: 0;
+}
+
+h2 {
+  margin-bottom: 10px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid #d5dbd6;
+  color: #263228;
+  font-size: 1.35rem;
+}
+
+p {
+  margin-bottom: 10px;
+}
+
+ul {
+  padding-left: 22px;
+}
+
+li {
+  margin-bottom: 6px;
+}
+
+a {
+  color: #2b593f;
+}
+
+a:hover {
+  color: #9e6b24;
+}
+
+.infobox {
+  width: 280px;
+  flex-shrink: 0;
+  background-color: #ffffff;
+  border: 1px solid #b8c2ba;
+  border-radius: 6px;
+  padding: 16px;
+}
+
+.infobox h2 {
+  text-align: center;
+  border-bottom: 2px solid #c89d54;
+  margin-bottom: 14px;
+}
+
+.infobox p {
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #eef1ef;
+}
+
+.infobox p:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  .page-layout {
+    flex-direction: column;
+  }
+
+  .infobox {
+    width: 100%;
+  }
 }
